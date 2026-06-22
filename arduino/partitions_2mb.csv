@@ -1,0 +1,15 @@
+# Custom partition table for a classic ESP32 with 2 MB flash.
+# Default Arduino schemes cap the app at ~1 MB; this gives a single ~1.875 MB
+# app (no OTA, no SPIFFS) so a ~1.5 MB embedded audio blob + code fits.
+#
+# Use with arduino-cli:
+#   arduino-cli compile -b esp32:esp32:esp32:FlashSize=2M,PartitionScheme=custom \
+#     --build-property build.partitions=partitions_2mb \
+#     --build-property upload.maximum_size=1966080 arduino/04_mp3
+#
+# App partitions must start at a 64 KB (0x10000) boundary, so 0x1F0000 is the
+# ceiling on a 2 MB part.
+#
+# Name,   Type, SubType, Offset,   Size,     Flags
+nvs,      data, nvs,     0x9000,   0x5000,
+factory,  app,  factory, 0x10000,  0x1F0000,

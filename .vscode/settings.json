@@ -1,0 +1,14 @@
+{
+  "//": "These are Arduino sketches built with arduino-cli, which injects the core/library include paths at compile time. VS Code's static analyzers don't have those paths, so they wrongly flag 'Arduino.h not found' etc. The build is the source of truth; we silence the editor-only noise here.",
+
+  "// c-cpp-flylint": "Master-disable the C/C++ Advanced Lint extension (its analyzers aren't installed and it can't see Arduino headers).",
+  "c-cpp-flylint.enable": false,
+  "c-cpp-flylint.flexelint.enable": false,
+  "c-cpp-flylint.flawfinder.enable": false,
+  "c-cpp-flylint.cppcheck.enable": false,
+  "c-cpp-flylint.clang.enable": false,
+  "c-cpp-flylint.lizard.enable": false,
+
+  "// C_Cpp": "Stop Microsoft IntelliSense from red-squiggling unresolved Arduino/library includes.",
+  "C_Cpp.errorSquiggles": "disabled"
+}
